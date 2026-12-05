@@ -20,6 +20,8 @@ The supported board names are:
     youhua-pt1570-h10-ct-2p5g
     tianyi-tyfza1-2p5g
     tianyi-tyfza1-4ge
+    tianyi-tyfca1-2p5g-v1.0.4
+    tianyi-tyfca1-2p5g-v1.0.5
 
 Each board uses its ordinary U-Boot defconfig. There is no separate Web or
 plain defconfig. `build_bl33.sh` builds `output/<board>/bl33.bin` from the
@@ -61,7 +63,7 @@ world, secure-world and non-secure-world payloads.
 
 ## Boot Partition
 
-All three supported boards use a 2 MiB boot partition:
+All supported boards use a 2 MiB boot partition:
 
 | Region | Start | Size | End | Description |
 | --- | ---: | ---: | ---: | --- |
@@ -122,6 +124,26 @@ Certificate entries begin at `0xb0dfe`. The entry sizes are `0x60e`, `0x4da`,
 
 The BL33 size limits recorded by the board definitions are 459,961 bytes for
 PT1500-H10 and 466,854 bytes for both TYFZA1 variants.
+
+### TYFCA1 2.5G V1.0.4 and V1.0.5
+
+The two factory firmware batches of the same model share one U-Boot defconfig,
+so the compiled BL33 payload is functionally identical. The `board_id` in each
+release config carries the version suffix and is embedded in the BL33 stub as
+`STUB_BOARD`, which makes the two output images distinguishable. Only the
+stock BL2/BL31 and the FIP entry positions differ:
+
+| Payload | V1.0.4 offset | V1.0.4 size | V1.0.5 offset | V1.0.5 size |
+| --- | ---: | ---: | ---: | ---: |
+| BL2 (`tb_fw`) | `0x01a0` | `0x020718` | `0x01a0` | `0x0206d0` |
+| BL31 (`soc_fw`) | `0x0208b8` | `0x01e5a0` | `0x020870` | `0x01f4e0` |
+| BL33 (`nt_fw`) | `0x03ee58` | `0x071ed6` | `0x03fd50` | `0x073db6` |
+
+The BL33 byte budgets recorded by the two board configs are 466,646 and
+474,550 bytes. Because the migration tool pins BL2/BL31 to the bytes already
+on the device and never validates BL33, either release image can be flashed
+on either batch; the version suffix only tells the operator which batch the
+package was built from.
 
 ## Product Inputs
 
