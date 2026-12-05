@@ -2,8 +2,11 @@
 
 ## Supported Boards
 
-- Tianyi TYFZA1 2.5G
+- Tianyi TYFZA1 2.5G V1.0.4
+- Tianyi TYFZA1 2.5G V1.0.5
 - Tianyi TYFZA1 4GE
+- Tianyi TYFCA1 2.5G V1.0.4
+- Tianyi TYFCA1 2.5G V1.0.5
 - Youhua PT1500-H10-CT 2.5G
 - Youhua PT1570-H10-CT 2.5G
 - Youhua PT1570-H10-CU 2.5G
@@ -53,9 +56,11 @@ Use these defconfig and device-tree combinations:
 
 | Board | Defconfig | Device tree |
 | --- | --- | --- |
-| Tianyi TYFZA1 2.5G | `tianyi-tyfza1-2p5g_defconfig` | `rtl9617c-tianyi-tyfza1-2p5g` |
+| Tianyi TYFZA1 2.5G V1.0.4 | `tianyi-tyfza1-2p5g_defconfig` | `rtl9617c-tianyi-tyfza1-2p5g` |
+| Tianyi TYFZA1 2.5G V1.0.5 | `tianyi-tyfza1-2p5g_defconfig` | `rtl9617c-tianyi-tyfza1-2p5g` |
 | Tianyi TYFZA1 4GE | `tianyi-tyfza1-4ge_defconfig` | `rtl9617c-tianyi-tyfza1-4ge` |
-| Tianyi TYFCA1 2.5G | `tianyi-tyfca1-2p5g_defconfig` | `rtl9617c-tianyi-tyfca1-2p5g` |
+| Tianyi TYFCA1 2.5G V1.0.4 | `tianyi-tyfca1-2p5g_defconfig` | `rtl9617c-tianyi-tyfca1-2p5g` |
+| Tianyi TYFCA1 2.5G V1.0.5 | `tianyi-tyfca1-2p5g_defconfig` | `rtl9617c-tianyi-tyfca1-2p5g` |
 | Youhua PT1500-H10-CT 2.5G | `youhua-pt1500-h10-ct-2p5g_defconfig` | `rtl9617c-youhua-pt1500-h10-ct-2p5g` |
 | Youhua PT1570-H10-CT 2.5G | `youhua-pt1570-h10-ct-2p5g_defconfig` | `rtl9617c-youhua-pt1570-h10-ct-2p5g` |
 | Youhua PT1570-H10-CU 2.5G | `youhua-pt1570-h10-cu-2p5g_defconfig` | `rtl9617c-youhua-pt1570-h10-cu-2p5g` |
