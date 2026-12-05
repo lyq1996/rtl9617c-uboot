@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+
+#include "rtl9617c-tianyi-tyfca1.dtsi"
+
+/ {
+	model = "Tianyi TYFCA1";
+	compatible = "tianyi,tyfca1-2p5g", "realtek,rtl9617c";
+};
+
+/*
+ * PHY wiring, taken from the vendor DTB and the stock switch configuration
+ * rather than guessed:
+ *
+ *   default_scfg.txt  CFG_ID_PHY_BASE_ADDR       = {0x01,0x02,0x03,0x04,0x07,...}
+ *   default_scfg.txt  CFG_ID_RTK_PHY_PORT_ENABLE = {1,1,1,1,0,0,0,0}
+ *   scfg.txt          CFG_ID_RTK_PHY_PORT_ENABLE = {1,1,1,1,1,0,0,0}
+ *   vendor DTB        ext_gphy/port_mapping_phyAddr = <0x04 0x07>
+ *
+ * Ports 0..3 are the four internal GPHYs on MDIO 1..4; port 4 is the external
+ * 2.5G PHY on MDIO 7. The vendor node sets num-cells = <2>, so <0x04 0x07> is
+ * a single entry - logical port 4, PHY address 7 - not a list of two PHY
+ * addresses. That matches WAN_PHY_PORT=7 in the stock config_hs.xml.
+ *
+ * THE PANEL HAS ONE GE JACK AND ONE 2.5G JACK. The switch block still exposes
+ * four internal ports and the stock configuration enables all four, but only
+ * one of them reaches the single GE jack. Which internal PHY that is cannot be
+ * read out of anything we have, so all four are declared here on purpose:
+ * ni_auto_scan_active_port() walks the declared ports and adopts the first one
+ * that reports link, so the wired jack is found whichever internal PHY it
+ * lands on. Declaring only a guessed port would kill the recovery link on
+ * units wired to a different one.
+ *
+ * Port 4 is deliberately left out, exactly as tianyi-tyfza1-2p5g does: an
+ * undeclared port keeps phy_id = -1 from init_port_map() and is simply not
+ * probed, whereas declaring it would make U-Boot try to bring up a 2.5G
+ * hisgmii link it cannot finish.
+ */
+&eth {
+	p0-phy-config = <1 0>;
+	p1-phy-config = <2 0>;
+	p2-phy-config = <3 0>;
+	p3-phy-config = <4 0>;
+};

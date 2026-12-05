@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0+
+if TARGET_TIANYI_TYFCA1_2P5G
+config SYS_BOARD
+	default "tyfca1"
+config SYS_VENDOR
+	default "tianyi"
+endif

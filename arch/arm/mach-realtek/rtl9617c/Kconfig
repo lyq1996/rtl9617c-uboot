@@ -13,6 +13,10 @@ config TARGET_TIANYI_TYFZA1_4GE
 	bool "Tianyi TYFZA1 4GE"
 	select SOC_RTL9617C
 
+config TARGET_TIANYI_TYFCA1_2P5G
+	bool "Tianyi TYFCA1 2.5G"
+	select SOC_RTL9617C
+
 config TARGET_YOUHUA_PT1500_H10_CT_2P5G
 	bool "Youhua PT1500-H10-CT 2.5G"
 	select SOC_RTL9617C
@@ -30,6 +34,7 @@ config TARGET_YOUHUA_PT1570_H10_CU_2P5G
 	select SOC_RTL9617C
 
 source "board/tianyi/tyfza1/Kconfig"
+source "board/tianyi/tyfca1/Kconfig"
 source "board/youhua/pt1500-h10-ct/Kconfig"
 source "board/youhua/pt1570-h10-ct/Kconfig"
 source "board/youhua/pt1570-r10-cu/Kconfig"
