@@ -1,5 +1,5 @@
 {
-  "board": "tianyi-tyfza1-4ge",
+  "board": "tianyi-tyfza1-4ge-v1.0.4",
   "board_id": "TYFZA1-4GE",
   "defconfig": "tianyi-tyfza1-4ge_defconfig",
   "bl33_budget": 466854,

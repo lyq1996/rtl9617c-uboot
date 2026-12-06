@@ -4,7 +4,7 @@
 
 - Tianyi TYFZA1 2.5G V1.0.4
 - Tianyi TYFZA1 2.5G V1.0.5
-- Tianyi TYFZA1 4GE
+- Tianyi TYFZA1 4GE V1.0.4
 - Tianyi TYFZA1 4GE V1.0.5
 - Tianyi TYFCA1 2.5G V1.0.4
 - Tianyi TYFCA1 2.5G V1.0.5
@@ -59,7 +59,7 @@ Use these defconfig and device-tree combinations:
 | --- | --- | --- |
 | Tianyi TYFZA1 2.5G V1.0.4 | `tianyi-tyfza1-2p5g_defconfig` | `rtl9617c-tianyi-tyfza1-2p5g` |
 | Tianyi TYFZA1 2.5G V1.0.5 | `tianyi-tyfza1-2p5g_defconfig` | `rtl9617c-tianyi-tyfza1-2p5g` |
-| Tianyi TYFZA1 4GE | `tianyi-tyfza1-4ge_defconfig` | `rtl9617c-tianyi-tyfza1-4ge` |
+| Tianyi TYFZA1 4GE V1.0.4 | `tianyi-tyfza1-4ge_defconfig` | `rtl9617c-tianyi-tyfza1-4ge` |
 | Tianyi TYFZA1 4GE V1.0.5 | `tianyi-tyfza1-4ge_defconfig` | `rtl9617c-tianyi-tyfza1-4ge` |
 | Tianyi TYFCA1 2.5G V1.0.4 | `tianyi-tyfca1-2p5g_defconfig` | `rtl9617c-tianyi-tyfca1-2p5g` |
 | Tianyi TYFCA1 2.5G V1.0.5 | `tianyi-tyfca1-2p5g_defconfig` | `rtl9617c-tianyi-tyfca1-2p5g` |

@@ -20,7 +20,8 @@ The supported board names are:
     youhua-pt1570-h10-ct-2p5g
     tianyi-tyfza1-2p5g-v1.0.4
     tianyi-tyfza1-2p5g-v1.0.5
-    tianyi-tyfza1-4ge
+    tianyi-tyfza1-4ge-v1.0.4
+    tianyi-tyfza1-4ge-v1.0.5
     tianyi-tyfca1-2p5g-v1.0.4
     tianyi-tyfca1-2p5g-v1.0.5
 
