@@ -1,7 +1,7 @@
 {
-  "board": "tianyi-tyfca1-2p5g-v1.0.4",
-  "board_id": "TYFCA1-2P5G V1.0.4",
-  "defconfig": "tianyi-tyfca1-2p5g_defconfig",
+  "board": "tianyi-tyfca1-v1.0.4",
+  "board_id": "TYFCA1 V1.0.4",
+  "defconfig": "tianyi-tyfca1_defconfig",
   "bl33_budget": 466646,
   "stock_sha256": "6854f82d8e930c0747686cc3ecee19f944b401e4b6cf881b2e97c517a47befd5",
   "layout": {

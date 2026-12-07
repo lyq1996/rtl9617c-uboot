@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+
+#include "rtl9617c-tianyi-tyfza1.dtsi"
+
+/ {
+	model = "Tianyi TYFZA1";
+	compatible = "tianyi,tyfza1", "realtek,rtl9617c";
+};
+
+/*
+ * One image serves both the 4GE and the 2.5G board.  Configure all four
+ * internal GPHYs: the 2.5G board simply leaves its external RTL8221B port
+ * to the OS, while the 4GE board needs port 3.
+ */
+&eth {
+	p0-phy-config = <1 0>;
+	p1-phy-config = <2 0>;
+	p2-phy-config = <3 0>;
+	p3-phy-config = <4 0>;
+};

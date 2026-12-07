@@ -112,7 +112,7 @@
 #include <linux/kernel.h>
 #include <failsafe/desc.h>
 
-static const struct rtk_led tyfca1_2p5g_lamps[] = {
+static const struct rtk_led tyfca1_lamps[] = {
 	{ .pin = 96 },			/* reg  0  LED_PPP_G  上网  (bank 3 pin  0) */
 	{ .pin = 108 },			/* reg  3  LED_PON    注册  (bank 3 pin 12) */
 	{ .pin = 102 },			/* reg  6  LED_EPHY0  LAN0  (bank 3 pin  6) */
@@ -122,22 +122,22 @@ static const struct rtk_led tyfca1_2p5g_lamps[] = {
 	{ .pin = 98 },			/* reg 12  LED_WPS_G  WPS   (bank 3 pin  2) */
 };
 
-static const struct rtk_board_variant tyfca1_2p5g_variant = {
-	.lamp = tyfca1_2p5g_lamps,
-	.nr_lamps = ARRAY_SIZE(tyfca1_2p5g_lamps),
+static const struct rtk_board_variant tyfca1_variant = {
+	.lamp = tyfca1_lamps,
+	.nr_lamps = ARRAY_SIZE(tyfca1_lamps),
 	.pwr = { .pin = 6 },		/* LED_PWR_G, bank 0 pin 6 */
-	.ports = "2.5GE + 1×GE",
+	.ports = "2×LAN",
 };
 
-static const struct rtk_board_desc tyfca1_2p5g_desc = {
+static const struct rtk_board_desc tyfca1_desc = {
 	.name = "Tianyi TYFCA1",
 	.version = "2026.12",
-	.variant = &tyfca1_2p5g_variant,
+	.variant = &tyfca1_variant,
 	.reset_pin = 136,		/* bank 4 pin 8 - see RESET KEY above */
 	.reset_active_low = true,
 };
 
 const struct rtk_board_desc *rtk_board_desc(void)
 {
-	return &tyfca1_2p5g_desc;
+	return &tyfca1_desc;
 }

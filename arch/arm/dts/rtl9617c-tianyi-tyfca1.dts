@@ -5,7 +5,7 @@
 
 / {
 	model = "Tianyi TYFCA1";
-	compatible = "tianyi,tyfca1-2p5g", "realtek,rtl9617c";
+	compatible = "tianyi,tyfca1", "realtek,rtl9617c";
 };
 
 /*
@@ -31,10 +31,9 @@
  * lands on. Declaring only a guessed port would kill the recovery link on
  * units wired to a different one.
  *
- * Port 4 is deliberately left out, exactly as tianyi-tyfza1-2p5g does: an
- * undeclared port keeps phy_id = -1 from init_port_map() and is simply not
- * probed, whereas declaring it would make U-Boot try to bring up a 2.5G
- * hisgmii link it cannot finish.
+ * Port 4 is deliberately left out: an undeclared port keeps phy_id = -1
+ * from init_port_map() and is simply not probed, whereas declaring it would
+ * make U-Boot try to bring up a 2.5G hisgmii link it cannot finish.
  */
 &eth {
 	p0-phy-config = <1 0>;

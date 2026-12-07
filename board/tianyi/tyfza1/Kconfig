@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0+
-if TARGET_TIANYI_TYFZA1_2P5G || TARGET_TIANYI_TYFZA1_4GE
+if TARGET_TIANYI_TYFZA1
 config SYS_BOARD
 	default "tyfza1"
 config SYS_VENDOR

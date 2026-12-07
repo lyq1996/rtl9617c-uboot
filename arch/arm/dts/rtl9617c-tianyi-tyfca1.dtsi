@@ -24,7 +24,7 @@
 			 * Vendor DTB: <0x41 0x08 0x01> = bank 4 pin 8, active
 			 * low, i.e. global 32 * 4 + 8 = 136. This is NOT pin 8
 			 * like the other boards in this tree - see the RESET
-			 * KEY note in board/tianyi/tyfca1/desc-2p5g.c, which
+			 * KEY note in board/tianyi/tyfca1/desc.c, which
 			 * must carry the same number.
 			 */
 			gpios = <&gpio0 136 GPIO_ACTIVE_LOW>;

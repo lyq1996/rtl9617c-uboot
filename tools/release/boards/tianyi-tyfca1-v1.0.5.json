@@ -1,9 +1,9 @@
 {
-  "board": "tianyi-tyfza1-4ge-v1.0.5",
-  "board_id": "TYFZA1-4GE V1.0.5",
-  "defconfig": "tianyi-tyfza1-4ge_defconfig",
-  "bl33_budget": 466854,
-  "stock_sha256": "7524c98bdfc23c387ed3a720c50839fffb36a1a1f8b9128019ca8e59dc5c957e",
+  "board": "tianyi-tyfca1-v1.0.5",
+  "board_id": "TYFCA1 V1.0.5",
+  "defconfig": "tianyi-tyfca1_defconfig",
+  "bl33_budget": 474550,
+  "stock_sha256": "7f49b35bb6efa9018632fe240b120476085f25ed2c2ed75596939820f5f955d6",
   "layout": {
     "boot_size": 2097152,
     "fip_slot_offsets": [

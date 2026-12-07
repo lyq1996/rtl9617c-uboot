@@ -32,8 +32,8 @@ built against a SoC it does not select:
            bool
            select ARM64
 
-   config TARGET_TIANYI_TYFZA1_2P5G
-           bool "Tianyi TYFZA1 2.5G"
+   config TARGET_TIANYI_TYFZA1
+           bool "Tianyi TYFZA1"
            select SOC_RTL9617C
 
 The product Kconfig then sources the board Kconfig files. A board Kconfig sets

@@ -18,12 +18,10 @@ The supported board names are:
 
     youhua-pt1500-h10-ct-2p5g
     youhua-pt1570-h10-ct-2p5g
-    tianyi-tyfza1-2p5g-v1.0.4
-    tianyi-tyfza1-2p5g-v1.0.5
-    tianyi-tyfza1-4ge-v1.0.4
-    tianyi-tyfza1-4ge-v1.0.5
-    tianyi-tyfca1-2p5g-v1.0.4
-    tianyi-tyfca1-2p5g-v1.0.5
+    tianyi-tyfza1-v1.0.4
+    tianyi-tyfza1-v1.0.5
+    tianyi-tyfca1-v1.0.4
+    tianyi-tyfca1-v1.0.5
 
 Each board uses its ordinary U-Boot defconfig. There is no separate Web or
 plain defconfig. `build_bl33.sh` builds `output/<board>/bl33.bin` from the
@@ -111,24 +109,21 @@ is rebuilt.
 Certificate entries begin at `0xaf1b1`. The entry sizes are `0x60e`, `0x4da`,
 `0x4ea`, `0x46f`, `0x3e9` and `0x3f9` in FIP order.
 
-### TYFZA1 2.5G and 4GE
+### TYFZA1 V1.0.4 and V1.0.5
 
-Both TYFZA1 variants use the same FIP layout:
+| Payload | V1.0.4 offset | V1.0.4 size | V1.0.5 offset | V1.0.5 size |
+| --- | ---: | ---: | ---: | ---: |
+| BL2 (`tb_fw`) | `0x01a0` | `0x020718` | `0x01a0` | `0x0206d0` |
+| BL31 (`soc_fw`) | `0x0208b8` | `0x01e5a0` | `0x020870` | `0x01f4e0` |
+| BL33 (`nt_fw`) | `0x03ee58` | `0x071fa6` | `0x03fd50` | `0x0741c6` |
 
-| Payload | Offset | Size |
-| --- | ---: | ---: |
-| BL2 (`tb_fw`) | `0x01a0` | `0x020718` |
-| BL31 (`soc_fw`) | `0x208b8` | `0x01e5a0` |
-| BL33 (`nt_fw`) | `0x3ee58` | `0x071fa6` |
+Certificate entries begin at `0xb0dfe` (V1.0.4) and `0xb3f16` (V1.0.5).
 
-Certificate entries begin at `0xb0dfe`. The entry sizes are `0x60e`, `0x4da`,
-`0x4ea`, `0x46f`, `0x3e9` and `0x3f9` in FIP order.
+The BL33 size limits recorded by the board definitions are 466,854 bytes
+for V1.0.4 and 474,550 bytes for V1.0.5. The PT1500-H10 budget remains
+459,961 bytes; the TYFCA1 budgets are in their own board configs.
 
-The BL33 size limits recorded by the board definitions are 459,961 bytes for
-PT1500-H10, 466,854 bytes for TYFZA1 4GE and TYFZA1 2.5G V1.0.4, and
-474,550 bytes for TYFZA1 2.5G V1.0.5.
-
-### TYFCA1 2.5G V1.0.4 and V1.0.5
+### TYFCA1 V1.0.4 and V1.0.5
 
 The two factory firmware batches of the same model share one U-Boot defconfig,
 so the compiled BL33 payload is functionally identical. The `board_id` in each

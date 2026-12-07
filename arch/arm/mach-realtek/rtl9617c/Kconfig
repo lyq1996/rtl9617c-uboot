@@ -5,16 +5,12 @@ config SOC_RTL9617C
 	select ARM64
 	select BOARD_LATE_INIT
 
-config TARGET_TIANYI_TYFZA1_2P5G
-	bool "Tianyi TYFZA1 2.5G"
+config TARGET_TIANYI_TYFZA1
+	bool "Tianyi TYFZA1"
 	select SOC_RTL9617C
 
-config TARGET_TIANYI_TYFZA1_4GE
-	bool "Tianyi TYFZA1 4GE"
-	select SOC_RTL9617C
-
-config TARGET_TIANYI_TYFCA1_2P5G
-	bool "Tianyi TYFCA1 2.5G"
+config TARGET_TIANYI_TYFCA1
+	bool "Tianyi TYFCA1"
 	select SOC_RTL9617C
 
 config TARGET_YOUHUA_PT1500_H10_CT_2P5G

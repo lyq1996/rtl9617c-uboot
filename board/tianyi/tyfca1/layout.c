@@ -20,7 +20,7 @@
  * rootfs. This U-Boot replaces that scheme with one FIT volume plus an overlay
  * volume, which is what the OpenWrt image expects. TYFCA1 has no ubi_fpga
  * volume (checked against the stock ubi_device dump), so CONFIG_RTK_FACTORY_SIZE
- * is 64 KiB rather than TYFZA1's 8 MiB - see configs/tianyi-tyfca1-2p5g_defconfig.
+ * is 64 KiB rather than TYFZA1's 8 MiB - see configs/tianyi-tyfca1_defconfig.
  */
 #include <config.h>
 #include <linux/kernel.h>

@@ -2,18 +2,19 @@
 
 ## Supported Boards
 
-- Tianyi TYFZA1 2.5G V1.0.4
-- Tianyi TYFZA1 2.5G V1.0.5
-- Tianyi TYFZA1 4GE V1.0.4
-- Tianyi TYFZA1 4GE V1.0.5
-- Tianyi TYFCA1 2.5G V1.0.4
-- Tianyi TYFCA1 2.5G V1.0.5
+- Tianyi TYFZA1 V1.0.4
+- Tianyi TYFZA1 V1.0.5
+- Tianyi TYFCA1 V1.0.4
+- Tianyi TYFCA1 V1.0.5
 - Youhua PT1500-H10-CT 2.5G
 - Youhua PT1570-H10-CT 2.5G
 - Youhua PT1570-H10-CU 2.5G
 - Youhua PT1570-R10-CU 4GE
 
 Note: 
+
+TYFZA1 4GE and 2.5G use one U-Boot image. The V1.0.5 and V1.0.4 is use for
+pass the migration tools validation, that said, the uboot payload are actually same.
 
 The 2.5G external PHY is currently unsupported due to the following reasons:
 1. Upstream U-Boot does not provide an RTL8221B driver.
@@ -49,20 +50,18 @@ Set the cross compiler and build one board:
 
 ```sh
 export CROSS_COMPILE=aarch64-linux-gnu-
-make O=output/tianyi-tyfza1-2p5g tianyi-tyfza1-2p5g_defconfig
-make O=output/tianyi-tyfza1-2p5g -j"$(nproc)"
+make O=output/tianyi-tyfza1 tianyi-tyfza1_defconfig
+make O=output/tianyi-tyfza1 -j"$(nproc)"
 ```
 
 Use these defconfig and device-tree combinations:
 
 | Board | Defconfig | Device tree |
 | --- | --- | --- |
-| Tianyi TYFZA1 2.5G V1.0.4 | `tianyi-tyfza1-2p5g_defconfig` | `rtl9617c-tianyi-tyfza1-2p5g` |
-| Tianyi TYFZA1 2.5G V1.0.5 | `tianyi-tyfza1-2p5g_defconfig` | `rtl9617c-tianyi-tyfza1-2p5g` |
-| Tianyi TYFZA1 4GE V1.0.4 | `tianyi-tyfza1-4ge_defconfig` | `rtl9617c-tianyi-tyfza1-4ge` |
-| Tianyi TYFZA1 4GE V1.0.5 | `tianyi-tyfza1-4ge_defconfig` | `rtl9617c-tianyi-tyfza1-4ge` |
-| Tianyi TYFCA1 2.5G V1.0.4 | `tianyi-tyfca1-2p5g_defconfig` | `rtl9617c-tianyi-tyfca1-2p5g` |
-| Tianyi TYFCA1 2.5G V1.0.5 | `tianyi-tyfca1-2p5g_defconfig` | `rtl9617c-tianyi-tyfca1-2p5g` |
+| Tianyi TYFZA1 V1.0.4 | `tianyi-tyfza1_defconfig` | `rtl9617c-tianyi-tyfza1` |
+| Tianyi TYFZA1 V1.0.5 | `tianyi-tyfza1_defconfig` | `rtl9617c-tianyi-tyfza1` |
+| Tianyi TYFCA1 V1.0.4 | `tianyi-tyfca1_defconfig` | `rtl9617c-tianyi-tyfca1` |
+| Tianyi TYFCA1 V1.0.5 | `tianyi-tyfca1_defconfig` | `rtl9617c-tianyi-tyfca1` |
 | Youhua PT1500-H10-CT 2.5G | `youhua-pt1500-h10-ct-2p5g_defconfig` | `rtl9617c-youhua-pt1500-h10-ct-2p5g` |
 | Youhua PT1570-H10-CT 2.5G | `youhua-pt1570-h10-ct-2p5g_defconfig` | `rtl9617c-youhua-pt1570-h10-ct-2p5g` |
 | Youhua PT1570-H10-CU 2.5G | `youhua-pt1570-h10-cu-2p5g_defconfig` | `rtl9617c-youhua-pt1570-h10-cu-2p5g` |
@@ -79,15 +78,15 @@ Build and verify all supported boards:
 Build one board through the complete release flow:
 
 ```sh
-./build.sh tianyi-tyfza1-2p5g
+./build.sh tianyi-tyfza1-v1.0.5
 ```
 
 Run individual stages when the earlier output already exists:
 
 ```sh
-./build.sh tianyi-tyfza1-2p5g bl33
-./build.sh tianyi-tyfza1-2p5g pack
-./build.sh tianyi-tyfza1-2p5g verify
+./build.sh tianyi-tyfza1-v1.0.5 bl33
+./build.sh tianyi-tyfza1-v1.0.5 pack
+./build.sh tianyi-tyfza1-v1.0.5 verify
 ```
 
 The generated files are placed under `output/<board>/`:
