@@ -32,6 +32,30 @@ static bool rtk_board_reset_held(void)
 	return true;
 }
 
+
+/*
+ * Second chance for boards whose reset pad is not readable yet in
+ * board_init(): sample again just before autoboot, with a debounce
+ * window, so a key held across the boot still reaches the recovery.
+ */
+static bool rtk_board_reset_held_debounced(void)
+{
+	const struct rtk_board_desc *desc = rtk_board_desc();
+	unsigned int i, hits = 0;
+
+	if (!desc || desc->reset_pin < 0)
+		return false;
+	rtl9617c_gpio_input(desc->reset_pin);
+	udelay(1000);
+	for (i = 0; i < 40; i++) {
+		if (rtl9617c_gpio_get(desc->reset_pin) == !desc->reset_active_low)
+			hits++;
+		udelay(5000);
+	}
+
+	return hits >= 20;
+}
+
 static bool reset_latched;
 void rtk_board_reset_latch(void)
 {
@@ -52,6 +76,10 @@ int rtk_board_failsafe_spy(void)
 {
 	int ret;
 
+	if (!reset_latched && rtk_board_reset_held_debounced()) {
+		puts("Reset still held: starting the web failsafe service\n");
+		reset_latched = true;
+	}
 	if (!reset_latched) {
 		puts("Reset released: normal boot\n");
 		rtk_board_boot_beat();
