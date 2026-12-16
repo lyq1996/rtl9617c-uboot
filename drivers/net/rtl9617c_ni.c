@@ -1177,42 +1177,6 @@ static int cortina_ni_probe(struct udevice *dev)
 	return 0;
 }
 
-#if (defined(CONFIG_SOC_RTL9617C) || defined(CONFIG_TARGET_RTK_ELNATH)) && !defined(CONFIG_RTK_V7_FPGA_PLATFORM)
-void rtl9617c_ni_gphy_setup(void)
-{
-	WRAP_GPHY_CTRL12_t wrap_gphy_ctrl12;
-	WRAP_GPHY_CTRL13_t wrap_gphy_ctrl13;
-	u8 phy_addr;
-	u16 val;
-
-	/* Set WRAP_GPHY_CTRL12 cfg_ocp_timeout to 0xff */
-	wrap_gphy_ctrl12.wrd = CORTINA_CA_REG_READ(WRAP_GPHY_CTRL12);
-	wrap_gphy_ctrl12.bf.cfg_ocp_timeout = 0xff;
-	CORTINA_CA_REG_WRITE(wrap_gphy_ctrl12.wrd, WRAP_GPHY_CTRL12);
-
-	/* Set WRAP_GPHY_CTRL13 patch_phy_done to 1 */
-	wrap_gphy_ctrl13.wrd = CORTINA_CA_REG_READ(WRAP_GPHY_CTRL13);
-	wrap_gphy_ctrl13.bf.patch_phy_done = 1;
-	CORTINA_CA_REG_WRITE(wrap_gphy_ctrl13.wrd, WRAP_GPHY_CTRL13);
-
-	for (phy_addr = 4; phy_addr > 0; phy_addr--) {
-		/* REG31 write 0x0007, set to extension page */
-		__ca_mdio_c22_write(phy_addr, 31, 0x0007);
-
-		/* REG30 write 0x0A43, set to extension page 2627 */
-		__ca_mdio_c22_write(phy_addr, 30, 0x0A43);
-
-		/*
-		 * REG24 write bit[7] =0
-		 * fix half duplex unidirectional not wire speed.
-		 * we should read REG24 and clear bit[7], and write back
-		 */
-		__ca_mdio_c22_read(phy_addr, 24, &val);
-		val &= ~(1 << 7);
-		__ca_mdio_c22_write(phy_addr, 24, val);
-	}
-}
-#endif
 
 enum {
 	__NI_MIB_RX_UC_PKT_CNT = 0x0,

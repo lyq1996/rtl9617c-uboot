@@ -16,6 +16,7 @@
 #include <failsafe/failsafe.h>
 #endif
 #include <linux/errno.h>
+#include <rtl9617c_gphy.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -25,6 +26,8 @@ int board_init(void)
 #ifdef CONFIG_RTK_WEB_FAILSAFE
 	rtk_board_reset_latch();
 #endif
+
+	rtl9617c_gphy_init();
 
 	return 0;
 }

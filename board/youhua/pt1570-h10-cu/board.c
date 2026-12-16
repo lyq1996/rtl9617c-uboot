@@ -9,7 +9,7 @@
  * boot policy, the environment, the lamps and the key all come from
  * board/realtek, and the flash layout is in layout.c. Like the PT1500, its
  * four LAN ports are driven by external RTL8211 PHYs that sit at the same
- * MDIO addresses, so the internal GPHY wrappers are left alone.
+ * MDIO addresses.
  */
 #include <config.h>
 #include <init.h>
@@ -20,6 +20,7 @@
 #include <failsafe/failsafe.h>
 #endif
 #include <linux/errno.h>
+#include <rtl9617c_gphy.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -29,6 +30,8 @@ int board_init(void)
 #ifdef CONFIG_RTK_WEB_FAILSAFE
 	rtk_board_reset_latch();
 #endif
+
+	rtl9617c_gphy_init();
 
 	return 0;
 }

@@ -42,6 +42,7 @@
 #include <failsafe/failsafe.h>
 #endif
 
+#include <rtl9617c_gphy.h>
 #include <rtl9617c_ni.h>
 #include <linux/errno.h>
 
@@ -54,7 +55,7 @@ int board_init(void)
 	rtk_board_reset_latch();
 #endif
 	/* The GE jack uses an internal GPHY, exactly as on TYFZA1. */
-	rtl9617c_ni_gphy_setup();
+	rtl9617c_gphy_init();
 
 	return 0;
 }

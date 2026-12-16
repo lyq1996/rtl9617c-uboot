@@ -22,6 +22,7 @@
 #endif
 #include "hwrev.h"
 
+#include <rtl9617c_gphy.h>
 #include <rtl9617c_ni.h>
 #include <linux/errno.h>
 
@@ -37,7 +38,7 @@ int board_init(void)
 	 * The merged image configures all four internal GPHYs; the 2.5G
 	 * board leaves its external RTL8221B port to the OS.
 	 */
-	rtl9617c_ni_gphy_setup();
+	rtl9617c_gphy_init();
 
 	return 0;
 }

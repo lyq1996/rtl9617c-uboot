@@ -4,9 +4,8 @@
  *
  * A second product on the same SoC, and deliberately a small board file: the
  * boot policy, the environment, the lamps and the key all come from
- * board/youhua/pt1500_h10/common, and the flash layout is in layout.c. The only thing
- * this board does differently is leave the internal GPHY wrappers alone, because
- * its four LAN ports are driven by external RTL8211 PHYs that sit at the same
+ * board/youhua/pt1500_h10/common, and the flash layout is in layout.c. Its
+ * four LAN ports are driven by external RTL8211 PHYs that sit at the same
  * MDIO addresses.
  */
 #include <config.h>
@@ -18,6 +17,7 @@
 #include <failsafe/failsafe.h>
 #endif
 #include <linux/errno.h>
+#include <rtl9617c_gphy.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -27,6 +27,8 @@ int board_init(void)
 #ifdef CONFIG_RTK_WEB_FAILSAFE
 	rtk_board_reset_latch();
 #endif
+
+	rtl9617c_gphy_init();
 
 	return 0;
 }
