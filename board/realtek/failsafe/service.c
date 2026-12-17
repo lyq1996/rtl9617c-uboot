@@ -727,9 +727,17 @@ static int reply_info(struct httpd_reply *reply)
 	const struct rtk_recovery_layout *l = rtk_recovery_layout();
 	const struct rtk_board_desc *desc = rtk_board_desc();
 	const char *model = ofnode_read_string(ofnode_root(), "model");
-	struct mtd_info *mtd;
+	struct mtd_info *mtd, *nand;
+	u64 flash_bytes = l->flash_size;
 	bool comma = false;
 	unsigned int i;
+
+	mtd_probe_devices();
+	nand = get_mtd_device_nm(l->nand_dev);
+	if (!IS_ERR(nand)) {
+		flash_bytes = nand->size;
+		put_mtd_device(nand);
+	}
 
 	json_printf(&j, "{\"protocol\":%d,\"model\":", FS_PROTOCOL);
 	json_string(&j, model ? model : "unknown");
@@ -741,8 +749,9 @@ static int reply_info(struct httpd_reply *reply)
 	json_string(&j, desc ? desc->version : "");
 	json_printf(&j, ",\"ports\":");
 	json_string(&j, desc && desc->variant ? desc->variant->ports : "");
-	json_printf(&j, "},\"ram_bytes\":%llu,\"flash_bytes\":%zu,",
-		    (unsigned long long)gd->ram_size, l->flash_size);
+	json_printf(&j, "},\"ram_bytes\":%llu,\"flash_bytes\":%llu,",
+		    (unsigned long long)gd->ram_size,
+		    (unsigned long long)flash_bytes);
 	json_printf(&j, "\"limits\":{\"chunk\":%u,\"ram_max\":%zu,\"boot_bytes\":%u},",
 		    FS_CHUNK, fs_mem_capacity(), RTK_BOOT_SIZE);
 	json_printf(&j, "\"names\":{\"boot\":");
@@ -756,7 +765,6 @@ static int reply_info(struct httpd_reply *reply)
 	json_printf(&j, ",\"overlay\":");
 	json_string(&j, l->boot->overlay_volume);
 	json_printf(&j, "},\"mtd\":[");
-	mtd_probe_devices();
 	mtd_for_each_device(mtd) {
 		if (!rtk_storage_name_valid(mtd->name))
 			continue;
