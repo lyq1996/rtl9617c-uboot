@@ -206,6 +206,7 @@ static struct spi_nand_info spi_nand_opcode_overwrite_table_quad[] = {
     OPCODE_OW(SPI_NAND_MFR_ETRON,          0xFFFF, 120, SPI_NAND_CMD_READ_FROM_CACHE_QUAD_IO, 2, SPI_NAND_CMD_PROG_LOAD_X4, SPI_NAND_CMD_PROG_LOAD_RDM_DATA),
 
     OPCODE_OW(SPI_NAND_MFR_FMSH,           0x92,   104, SPI_NAND_CMD_READ_FROM_CACHE_QUAD_IO, 2, SPI_NAND_CMD_PROG_LOAD_X4, SPI_NAND_CMD_PROG_LOAD_RDM_DATA),
+    OPCODE_OW(SPI_NAND_MFR_FMSH,           0xF2,   104, SPI_NAND_CMD_READ_FROM_CACHE_QUAD_IO, 2, SPI_NAND_CMD_PROG_LOAD_X4, SPI_NAND_CMD_PROG_LOAD_RDM_DATA),
     OPCODE_OW(SPI_NAND_MFR_FMSH,           0xE5,   52,  SPI_NAND_CMD_READ_FROM_CACHE_QUAD_IO, 4, SPI_NAND_CMD_PROG_LOAD_X4, SPI_NAND_CMD_PROG_LOAD_RDM_DATA),
 
     OPCODE_OW(SPI_NAND_MFR_ESMT_GD_ZENTEL, 0xD1,   52,  SPI_NAND_CMD_READ_FROM_CACHE_QUAD_IO, 2, SPI_NAND_CMD_PROG_LOAD_X4, SPI_NAND_CMD_PROG_LOAD_RDM_DATA),
@@ -506,12 +507,13 @@ static int spi_nand_lun_select(struct spi_nand_info *info, u8 lun)
 static int spi_nand_enable_ecc(struct spi_nand_info *info)
 {
 	u8 cfg = 0;
-    if(((info->mfr_id==SPI_NAND_MFR_FMSH)&&(info->dev_id==0x92)) ||
-       ((info->mfr_id==SPI_NAND_MFR_FMSH)&&(info->dev_id==0xD2))) {
-        spi_nand_get_feature_register(info, 0x90, &cfg);
-        cfg |= CFG_ECC_ENABLE;
-        return spi_nand_set_feature_register(info, 0x90, &cfg);
-    }
+	if (info->mfr_id == SPI_NAND_MFR_FMSH &&
+	    (info->dev_id == 0x92 || info->dev_id == 0xD2 ||
+	     info->dev_id == 0xF2)) {
+		spi_nand_get_feature_register(info, 0x90, &cfg);
+		cfg |= CFG_ECC_ENABLE;
+		return spi_nand_set_feature_register(info, 0x90, &cfg);
+	}
 
 	spi_nand_get_cfg(info, &cfg);
 	if ((cfg & CFG_ECC_MASK) == CFG_ECC_ENABLE)
@@ -532,13 +534,13 @@ static int spi_nand_enable_ecc(struct spi_nand_info *info)
 static int spi_nand_disable_ecc(struct spi_nand_info *info)
 {
 	u8 cfg = 0;
-    if (((info->mfr_id==SPI_NAND_MFR_FMSH)&&(info->dev_id==0x92)) ||
-        ((info->mfr_id==SPI_NAND_MFR_FMSH)&&(info->dev_id==0xD2))) {
-
-        spi_nand_get_feature_register(info, 0x90, &cfg);
-        cfg &= ~CFG_ECC_ENABLE;
-        return spi_nand_set_feature_register(info, 0x90, &cfg);
-    }
+	if (info->mfr_id == SPI_NAND_MFR_FMSH &&
+	    (info->dev_id == 0x92 || info->dev_id == 0xD2 ||
+	     info->dev_id == 0xF2)) {
+		spi_nand_get_feature_register(info, 0x90, &cfg);
+		cfg &= ~CFG_ECC_ENABLE;
+		return spi_nand_set_feature_register(info, 0x90, &cfg);
+	}
 
 	spi_nand_get_cfg(info, &cfg);
 	if ((cfg & CFG_ECC_MASK) == CFG_ECC_ENABLE) {
