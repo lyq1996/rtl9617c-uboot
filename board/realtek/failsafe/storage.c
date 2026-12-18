@@ -14,7 +14,7 @@
 #include <ubi_volume.h>
 #include <u-boot/crc.h>
 #include <linux/ctype.h>
-#include <linux/err.h>
+#include <linux/errno.h>
 #include <linux/kernel.h>
 #include "recovery.h"
 #include "storage.h"
@@ -156,60 +156,6 @@ int rtk_mtd_read(struct mtd_info *mtd, u64 offset, void *buf, size_t len)
 	}
 
 	return 0;
-}
-
-static bool mtd_uses_pages(const struct mtd_info *mtd)
-{
-	return mtd->type == MTD_NANDFLASH || mtd->type == MTD_MLCNANDFLASH;
-}
-
-int rtk_nand_scrub(const struct storage_job *job)
-{
-	struct mtd_info *mtd, *whole = NULL;
-	struct erase_info erase;
-	u64 addr;
-	int ret = 0;
-
-	mtd_probe_devices();
-	mtd_for_each_device(mtd) {
-		if (!mtd_is_partition(mtd) && mtd_uses_pages(mtd) &&
-		    (!whole || mtd->size > whole->size))
-			whole = mtd;
-	}
-	if (!whole)
-		return -ENODEV;
-	mtd = get_mtd_device_nm(whole->name);
-	if (IS_ERR(mtd))
-		return PTR_ERR(mtd);
-
-	printf("NAND scrub: clearing bad block markers on %s (%llu bytes)\n",
-	       mtd->name, (unsigned long long)mtd->size);
-	storage_job_report(job, STORAGE_PHASE_ERASE, 0, mtd->size);
-	memset(&erase, 0, sizeof(erase));
-	erase.mtd = mtd;
-	erase.len = mtd->erasesize;
-	erase.scrub = 1;
-
-	for (addr = 0; addr < mtd->size; addr += mtd->erasesize) {
-		erase.addr = addr;
-		ret = mtd_block_isbad(mtd, addr);
-		if (ret > 0)
-			printf("Scrubbing bad block at 0x%llx.\n",
-			       (unsigned long long)addr);
-		else if (ret < 0)
-			goto out;
-		ret = mtd_erase(mtd, &erase);
-		if (ret)
-			goto out;
-		storage_job_report(job, STORAGE_PHASE_ERASE,
-				   addr + mtd->erasesize, mtd->size);
-		storage_job_service(job);
-	}
-
-out:
-	put_mtd_device(mtd);
-
-	return ret;
 }
 
 int rtk_mtd_write(struct mtd_info *mtd, u64 offset, const void *data,

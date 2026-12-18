@@ -12,7 +12,6 @@ int rtk_mtd_write(struct mtd_info *mtd, u64 offset, const void *data,
 		  size_t size, const struct storage_job *job,
 		  size_t progress_base, size_t progress_total, bool skip_bad);
 int rtk_mtd_read(struct mtd_info *mtd, u64 offset, void *buf, size_t len);
-int rtk_nand_scrub(const struct storage_job *job);
 
 int rtk_ubi_ensure(void);
 int rtk_ubi_write(const char *volume, const void *data, size_t size,

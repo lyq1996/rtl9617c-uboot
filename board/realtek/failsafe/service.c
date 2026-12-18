@@ -406,15 +406,6 @@ static int job_ubi_rebuild(void)
 	return rtk_rebuild_ubi(&ctx);
 }
 
-static int job_nand_scrub(void)
-{
-	struct storage_job ctx;
-
-	fs_job_context(&ctx);
-
-	return rtk_nand_scrub(&ctx);
-}
-
 static int job_env_set(void)
 {
 	if (env_set(args.name, args.value[0] ? args.value : NULL) ||
@@ -553,7 +544,6 @@ static const struct {
 	{ "env-set",	 job_env_set,		false,	check_env_set },
 	{ "env-default", job_env_default,	false,	NULL },
 	{ "command",	 job_command,		false,	check_command },
-	{ "nand-scrub",	 job_nand_scrub,	true,	NULL },
 	{ "boot",	 job_boot,		false,	NULL },
 	{ "reset",	 job_reset,		false,	NULL },
 	{ "exit",	 job_exit,		false,	NULL },
