@@ -60,7 +60,10 @@ transition:background var(--anim-fast) var(--ease-out),border-color var(--anim-f
 .nav-link.active::before{height:60%}
 .nav-link .dot{width:7px;height:7px;border-radius:999px;background:var(--primary);box-shadow:0 0 0 3px rgba(var(--primary-rgb),.12);opacity:.52;flex-shrink:0;transition:opacity var(--anim-fast)}
 .nav-link.active .dot{opacity:1;box-shadow:0 0 0 4px rgba(var(--primary-rgb),.18)}
-.sidebar-foot{margin-top:auto;padding:10px 12px 4px;font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.sidebar-foot{margin-top:auto;padding:12px 12px 6px;border-top:1px solid var(--border);display:grid;gap:4px;font-size:.72rem;line-height:1.45;color:var(--muted)}
+.side-ver{color:var(--primary);font-family:var(--font-mono);font-size:.7rem;font-weight:600;text-decoration:none;word-break:break-word;transition:opacity var(--anim-fast)}
+.side-ver:hover{text-decoration:underline;opacity:.88}
+.side-meta{font-size:.7rem;opacity:.85}
 .main{padding:var(--sp-xl) var(--sp-lg) calc(var(--sbh,96px) + 24px);display:grid;gap:var(--sp-md);align-content:start}
 #m{position:relative;width:100%;max-width:var(--card-w);margin:0 auto;border:1px solid var(--border);
 background:linear-gradient(180deg,rgba(var(--panel-rgb),.92),rgba(var(--panel-rgb),.78)),var(--panel);
@@ -193,7 +196,10 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 <button class="nav-link" data-sec="system"><span class="dot"></span><span>启动与重启</span></button>
 </div>
 </nav>
-<div class="sidebar-foot" id="sideVersion">—</div>
+<div class="sidebar-foot" id="sideVersion">
+<a class="side-ver" id="sideVer" href="https://github.com/lyq1996/rtl9617c-uboot" target="_blank" rel="noopener noreferrer" title="https://github.com/lyq1996/rtl9617c-uboot">—</a>
+<div class="side-meta" id="sideMeta" hidden></div>
+</div>
 </aside>
 <div class="main">
 <div id="m">
@@ -611,12 +617,24 @@ async function run(fn,opts){
  }
 }
 /* ── 设备信息与目标 ── */
+function renderSideVersion(){
+ const bd=INFO.board||{},raw=(INFO.version||'').trim(),bv=(bd.version||'').trim();
+ const m=raw.match(/^(U-Boot\s+\S+)\s+\(([^)]+)\)(?:\s+(.+))?$/);
+ const verEl=el('sideVer'),metaEl=el('sideMeta');
+ if(m){
+  verEl.textContent=m[1];
+  metaEl.textContent=m[2];metaEl.hidden=false;
+ }else{
+  verEl.textContent=raw||bv||'—';
+  metaEl.textContent='';metaEl.hidden=true;
+ }
+}
 async function refreshInfo(){
  INFO=await api('GET','/api/info');
  if(INFO.protocol!==PROTOCOL)logLine('✘ 页面协议 '+PROTOCOL+' 与设备协议 '+INFO.protocol+' 不一致','err');
  const bd=INFO.board||{};
  text('deviceInfo','机型：'+INFO.model+(bd.ports?'（'+bd.ports+'）':'')+' · RAM / Flash：'+bytes(INFO.ram_bytes)+' / '+bytes(INFO.flash_bytes)+' · 可用内存：'+bytes(limit('ram_max',0)));
- text('sideVersion',(bd.version||INFO.version||'—')+(INFO.version?' · '+INFO.version:''));
+ renderSideVersion();
  applyDevice();boardData();targetsKey='';
 }
 function allTargets(){
