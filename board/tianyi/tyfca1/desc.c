@@ -131,7 +131,7 @@ static const struct rtk_board_variant tyfca1_variant = {
 
 static const struct rtk_board_desc tyfca1_desc = {
 	.name = "Tianyi TYFCA1",
-	.version = "2026.12",
+	.version = "2026.07",
 	.variant = &tyfca1_variant,
 	.reset_pin = 136,		/* bank 4 pin 8 - see RESET KEY above */
 	.reset_active_low = true,
