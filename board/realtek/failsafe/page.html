@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>rtl9617c恢复模式</title>
+<title>RTL9617C 恢复模式</title>
 <script>(function(){var v=localStorage.getItem('rtk_theme')||'auto';var d=v==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:v==='dark';document.documentElement.dataset.theme=d?'dark':'light'})()</script>
 <style>
 :root{color-scheme:light;
@@ -77,8 +77,6 @@ background:radial-gradient(circle at 50% 35%,rgba(var(--primary-rgb),.18),transp
 border:1px solid rgba(var(--primary-rgb),.22);box-shadow:0 0 0 4px rgba(var(--primary-rgb),.05),0 1px 0 var(--inset-highlight) inset}
 h1{font-weight:800;font-size:1.5rem;line-height:1.25;letter-spacing:-.02em;margin:10px 0 0;text-align:center;color:var(--text)}
 h1::after{content:"";display:block;width:64px;height:3px;margin:10px auto 0;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--primary-2));box-shadow:0 2px 8px rgba(var(--primary-rgb),.3)}
-#hint{color:var(--muted);font-size:.9rem;line-height:1.55;margin:10px 0 0;text-align:center}
-#hint strong{color:var(--text)}
 h3{font-size:.95rem;margin:0 0 6px;color:var(--text)}
 p{color:var(--muted);line-height:1.55;margin:0}
 .i{border-radius:var(--radius-sm);text-align:left;padding:var(--sp-md) 18px;line-height:1.55;box-shadow:0 1px 0 var(--inset-highlight) inset}
@@ -171,7 +169,7 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 <aside class="sidebar">
 <div class="sidebar-brand">
 <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line></svg>
-<div class="title">rtl9617c恢复模式<small>U-Boot WEBUI</small></div>
+<div class="title">RTL9617C 恢复模式<small>U-Boot WEBUI</small></div>
 </div>
 <div class="sidebar-controls">
 <div class="control-row"><div>🌓 主题</div><select id="theme_select"><option value="auto">自动</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
@@ -186,7 +184,7 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 <div class="nav-section-title">高级功能</div>
 <button class="nav-link" data-sec="ubi"><span class="dot"></span><span>UBI 管理</span></button>
 <button class="nav-link" data-sec="backup"><span class="dot"></span><span>分区备份</span></button>
-<button class="nav-link" data-sec="volumes"><span class="dot"></span><span>Factory</span></button>
+<button class="nav-link" data-sec="volumes"><span class="dot"></span><span>身份与校准</span></button>
 <button class="nav-link" data-sec="flash"><span class="dot"></span><span>闪存管理</span></button>
 <button class="nav-link" data-sec="env"><span class="dot"></span><span>环境变量</span></button>
 <button class="nav-link" data-sec="console"><span class="dot"></span><span>网页终端</span></button>
@@ -212,9 +210,9 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 <div class="card-main">
 <div class="sysinfo" id="deviceInfo">正在读取设备信息…</div>
 <div class="i w"><strong>首次安装</strong>
-<ul><li>重建 UBI → 在「Factory」导入 <span data-dev="factory"></span> 镜像 → 在「环境变量」恢复默认  → 回到这里刷写</li></ul></div>
+<ul><li>在「环境变量」恢复默认</li><li>在「UBI 管理」重建 UBI</li><li>在「身份与校准」导入 <span data-dev="factory"></span> 镜像</li><li>在「固件升级」刷入自定义固件</li><li>重启即可启动至自定义固件</li></ul></div>
 <div class="settings-page"><div class="settings-section">
-<h3 class="settings-heading">FIT镜像</h3>
+<h3 class="settings-heading">FIT 镜像</h3>
 <p class="settings-help">镜像边上传边写入 <span data-dev="fit"></span> 卷，写完回读校验，大小不受内存限制。</p>
 <label class="file"><input id="firmwareFile" type="file"><b>选择文件</b><span>未选择文件</span></label>
 </div></div>
@@ -230,21 +228,19 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 </div>
 <div class="card-main">
 <div class="settings-page"><div class="settings-section">
-<h3 class="settings-heading">mtd0镜像</h3>
-<div class="i w"><strong>提示</strong>
-<ul><li>镜像为完整 <span data-dev="boot"></span>（<span data-dev="boot_bytes"></span>，GPT + fip0 / fip1），镜像中的 GPT 与 BL2 / BL31 必须与本机一致</li><li>依次写入 fip1、fip0、GPT 与保留区，每块写入后回读校验</li></ul></div>
+<h3 class="settings-heading">mtd0 镜像</h3>
+<p class="settings-help">完整 <span data-dev="boot"></span> 镜像（<span data-dev="boot_bytes"></span>，GPT + fip0 / fip1），按 fip1 → fip0 → GPT 与保留区顺序写入并回读校验。</p>
 <label class="file"><input id="ubootFile" type="file"><b>选择文件</b><span>未选择文件</span></label>
 </div></div>
 </div>
 <div class="card-foot"><div class="i w"><strong>警告</strong>
-<ul><li>更新期间请勿断电</li><li>引导镜像必须与本机机型匹配</li></ul></div></div>
+<ul><li>更新期间请勿断电</li><li>引导镜像必须与本机机型匹配，且 GPT、BL2 / BL31 与本机一致</li></ul></div></div>
 </section>
 
 <section id="sec-ubi" hidden>
 <div class="card-head">
 <div class="upload-hero"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"></rect><path d="M7 2v20M17 2v20M2 12h20M2 7h20M2 17h20"></path></svg></div>
 <h1>UBI 管理</h1>
-<p id="hint">查看 UBI 卷布局，或重建整个 UBI 大分区。</p>
 </div>
 <div class="card-main">
 <div class="settings-page">
@@ -264,7 +260,7 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 </div>
 <div class="settings-section">
 <h3 class="settings-heading">重建 UBI</h3>
-<div class="i w"><ul><li>重建先分离<span data-dev="ubi_device"></span>，再整区擦除并重新附加，仅创建空 <span data-dev="factory"></span>（<span data-dev="factory_bytes"></span> static）</li><li>固件卷 <span data-dev="fit"></span> 在安装固件时按镜像大小创建，rootfs_data 在首次启动固件时自动创建</li><li>重建后需重新导入 factory 镜像</li></ul></div>
+<div class="i w"><ul><li>整区擦除 <span data-dev="ubi_device"></span> 并重新附加，仅创建空的 <span data-dev="factory"></span> 卷（<span data-dev="factory_bytes"></span> static）</li><li>固件卷 <span data-dev="fit"></span> 在刷写时创建，rootfs_data 在首次启动时自动创建</li><li>重建后需在「身份与校准」重新导入 <span data-dev="factory"></span> 镜像</li></ul></div>
 <div class="form-actions"><button id="rebuildButton" class="button button-danger">重建 UBI</button></div>
 </div>
 </div>
@@ -291,13 +287,13 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 </div>
 </div>
 <div class="card-foot"><div class="i w"><strong>说明</strong>
-<ul><li>备份以单个文件流式下载，设备边读边发</li><li>MTD 备份为物理主数据，坏块填充 FF，不包含 OOB</li><li>整片备份可用于「闪存管理」的整片恢复</li></ul></div></div>
+<ul><li>备份以单个文件流式下载，设备边读边发</li></ul></div></div>
 </section>
 
 <section id="sec-volumes" hidden>
 <div class="card-head">
 <div class="upload-hero"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></div>
-<h1>Factory</h1>
+<h1>身份与校准</h1>
 </div>
 <div class="card-main">
 <div class="settings-page" id="boardDataList"><div class="sysinfo">正在读取…</div></div>
@@ -315,13 +311,13 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 <div class="settings-page">
 <div class="settings-section">
 <h3 class="settings-heading">写入分区</h3>
-<p class="settings-help">向 UBI 卷或 MTD 分区写入镜像，无内容校验，请确认目标。</p>
+<p class="settings-help">向所选 UBI 卷或 MTD 分区直接写入镜像，不做内容校验。</p>
 <div class="form-row"><div class="field"><label for="writeTarget">目标</label><select id="writeTarget" class="field-control"></select></div></div>
 <label class="file"><input id="partitionFile" type="file"><b>选择文件</b><span>未选择文件</span></label>
 </div>
 <div class="settings-section">
 <h3 class="settings-heading">整片恢复</h3>
-<p class="settings-help">从偏移 0 恢复完整nand数据，文件大小必须与 Flash 容量一致。</p>
+<p class="settings-help">从偏移 0 恢复完整 NAND 数据，文件大小必须与 Flash 容量一致。</p>
 <label class="file"><input id="allFlashFile" type="file"><b>选择文件</b><span>未选择文件</span></label>
 </div>
 </div>
@@ -393,24 +389,24 @@ button.mini{border:1px solid var(--border-strong);border-radius:8px;background:v
 <h3 class="settings-heading">启动切换</h3>
 <div class="sysinfo" id="bootState">正在读取启动状态…</div>
 <div class="i w"><strong>如何切换启动到原厂固件？</strong>
-<ul><li>转至闪存管理页面，写入 env、env2、<span data-dev="ubi_device"></span> 分区原厂备份，重启即可启动至原厂固件。</li></ul></div>
+<ul><li>转至「闪存管理」页面</li><li>写入 env、env2、<span data-dev="ubi_device"></span> 分区原厂备份</li><li>重启即可启动至原厂固件</li></ul></div>
 <div class="i w"><strong>如何切换启动到自定义固件？</strong>
-<ul><li>环境变量页面，恢复默认env</li><li>UBI 管理页面，重建 UBI</li><li>Factory 页面，导入 Factory 镜像</li><li>固件升级页面，刷入自定义固件</li><li>重启即可启动至自定义固件</li></ul></div>
+<ul><li>在「环境变量」恢复默认</li><li>在「UBI 管理」重建 UBI</li><li>在「身份与校准」导入 <span data-dev="factory"></span> 镜像</li><li>在「固件升级」刷入自定义固件</li><li>重启即可启动至自定义固件</li></ul></div>
 </div>
 <div class="settings-section">
 <h3 class="settings-heading">内存启动</h3>
-<p class="settings-help">上传 FIT 镜像直接从内存启动，不写入 Flash；镜像大小受设备可用内存限制。</p>
+<p class="settings-help">上传 FIT 镜像直接从内存启动（不写入 Flash，适合验证新固件），大小受设备可用内存限制。</p>
 <label class="file"><input id="initramfsFile" type="file"><b>选择文件</b><span>未选择文件</span></label>
 </div>
 <div class="settings-section">
 <h3 class="settings-heading">重启设备</h3>
-<p class="settings-help">重启后按住 reset 键可再次进入 rtl9617c恢复模式。</p>
+<p class="settings-help">重启后按住 reset 键可再次进入 RTL9617C 恢复模式。</p>
 <div class="form-actions"><button data-action="reset" class="button plain">重启</button></div>
 </div>
 </div>
 </div>
 <div class="card-foot"><div class="i w"><strong>说明</strong>
-<ul><li>内存启动适合验证新固件，不改动 Flash</li><li>启动系统后本页面将不可用</li></ul></div></div>
+<ul><li>启动系统或重启后本页面将不可用</li></ul></div></div>
 </section>
 
 </div>
@@ -662,9 +658,9 @@ function renderTargets(){
 }
 function hint(){
  const v=pickTarget('backupTarget');
- text('backupHint',!v?(STATUS.ubi&&STATUS.ubi.attached?'':'附加 UBI 后可备份 UBI 卷'):v.whole?'整片 Flash 的完整镜像，可用于整片恢复。':
-  v.name===name('fit','fit')?'固件卷（kernel + rootfs FIT）即当前整套固件，备份后可用于重新刷写。':
-  v.kind==='mtd'?'MTD 备份为物理主数据，坏块填充 FF；NAND OOB 不包含在文件中。':'UBI 卷数据。');
+ text('backupHint',!v?(STATUS.ubi&&STATUS.ubi.attached?'':'附加 UBI 后可备份 UBI 卷'):v.whole?'整片 Flash 的完整主数据镜像，可用于「闪存管理」整片恢复。':
+  v.name===name('fit','fit')?'固件卷（kernel + rootfs FIT），备份后可用于重新刷写。':
+  v.kind==='mtd'?'MTD 物理主数据，坏块填充 FF，不包含 OOB。':'UBI 卷数据。');
 }
 el('backupTarget').onchange=hint;
 const ubiAttached=()=>Boolean(STATUS.ubi&&STATUS.ubi.attached);
@@ -751,7 +747,7 @@ function boardData(){
   const section=document.createElement('div');section.className='settings-section';
   const heading=document.createElement('h3');heading.className='settings-heading';heading.textContent=item.name+' 镜像';
   const meta=document.createElement('p');meta.className='settings-help';
-  meta.textContent=(item.name===factory().name?'产线身份与校准数据 · ':'')+'UBI static 卷 · 大小 '+bytes(item.size);
+  meta.textContent=(item.name===factory().name?'产线校准卷 · ':'')+'UBI 静态卷 · 大小 '+bytes(item.size);
   const input=document.createElement('input');input.type='file';
   section.append(heading,meta,fileField(input));list.append(section);
   mountFlow(input,'写入 '+item.name,{
@@ -827,17 +823,17 @@ el('envButton').onclick=()=>run(async()=>{
  await envGrid();
 });
 el('envDefault').onclick=()=>run(async()=>{
- if(!await ask('这将会恢复全部env变量为默认，是否继续'))return;
+ if(!await ask('将恢复全部环境变量为默认值，确定继续？'))return;
  await job('env-default');await envGrid();
 });
 function updateBootState(){
  const cmd=(envSaved&&envSaved.bootcmd)||'';
  const dot=document.createElement('span');dot.className='state-dot';
  let desc;
- if(cmd==='bootmenu'){dot.style.color='#22c55e';desc='当前: 自定义固件'}
- else if(/sw_tryactive|boot_by_/.test(cmd)){dot.style.color='#f59e0b';desc='当前: 原厂固件'}
- else if(!cmd){dot.style.color='#ef4444';desc='当前: 未设置bootcmd(启动失败将进入 Web failsafe)'}
- else{dot.style.color='#94a3b8';desc='当前: 未知固件 '+cmd.slice(0,60)}
+ if(cmd==='bootmenu'){dot.style.color='#22c55e';desc='当前：自定义固件'}
+ else if(/sw_tryactive|boot_by_/.test(cmd)){dot.style.color='#f59e0b';desc='当前：原厂固件'}
+ else if(!cmd){dot.style.color='#ef4444';desc='当前：未设置 bootcmd（启动失败将进入恢复模式）'}
+ else{dot.style.color='#94a3b8';desc='当前：未知固件 '+cmd.slice(0,60)}
  el('bootState').replaceChildren(dot,document.createTextNode(desc));
 }
 function consoleLog(t){const log=el('consoleLog');log.textContent+=t;log.scrollTop=log.scrollHeight}
