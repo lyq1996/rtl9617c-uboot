@@ -2,6 +2,7 @@
 
 ## Supported Boards
 
+- Tianyi TYFZA1 V1.0.3
 - Tianyi TYFZA1 V1.0.4
 - Tianyi TYFZA1 V1.0.5
 - Tianyi TYFCA1 V1.0.4
@@ -13,8 +14,9 @@
 
 Note: 
 
-TYFZA1 4GE and 2.5G use one U-Boot image. The V1.0.5 and V1.0.4 is use for
-pass the migration tools validation, that said, the uboot payload are actually same.
+TYFZA1 4GE and 2.5G use one U-Boot image. The V1.0.3, V1.0.4 and V1.0.5
+labels are used to pass the migration tools validation; the U-Boot payload
+is actually the same.
 
 The 2.5G external PHY is currently unsupported due to the following reasons:
 1. Upstream U-Boot does not provide an RTL8221B driver.
@@ -58,6 +60,7 @@ Use these defconfig and device-tree combinations:
 
 | Board | Defconfig | Device tree |
 | --- | --- | --- |
+| Tianyi TYFZA1 V1.0.3 | `tianyi-tyfza1_defconfig` | `rtl9617c-tianyi-tyfza1` |
 | Tianyi TYFZA1 V1.0.4 | `tianyi-tyfza1_defconfig` | `rtl9617c-tianyi-tyfza1` |
 | Tianyi TYFZA1 V1.0.5 | `tianyi-tyfza1_defconfig` | `rtl9617c-tianyi-tyfza1` |
 | Tianyi TYFCA1 V1.0.4 | `tianyi-tyfca1_defconfig` | `rtl9617c-tianyi-tyfca1` |

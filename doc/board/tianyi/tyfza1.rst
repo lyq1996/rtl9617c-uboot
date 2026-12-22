@@ -5,8 +5,8 @@ Tianyi TYFZA1
 
 The Tianyi TYFZA1 is based on the Realtek RTL9617C SoC.  One U-Boot image
 serves both the 4GE and the 2.5G board.  The downlink platform (FPGA or
-ASIC) is detected at runtime from the GPIO113:111 straps; the V1.0.4 /
-V1.0.5 split is only the stock FIP baseline used by the release packer.
+ASIC) is detected at runtime from the GPIO113:111 straps; the V1.0.3 /
+V1.0.4 / V1.0.5 split is only the stock FIP baseline used by the release packer.
 
 Build target
 ------------

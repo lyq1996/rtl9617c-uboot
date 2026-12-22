@@ -18,6 +18,7 @@ The supported board names are:
 
     youhua-pt1500-h10-ct-2p5g
     youhua-pt1570-h10-ct-2p5g
+    tianyi-tyfza1-v1.0.3
     tianyi-tyfza1-v1.0.4
     tianyi-tyfza1-v1.0.5
     tianyi-tyfca1-v1.0.4
@@ -108,6 +109,17 @@ is rebuilt.
 
 Certificate entries begin at `0xaf1b1`. The entry sizes are `0x60e`, `0x4da`,
 `0x4ea`, `0x46f`, `0x3e9` and `0x3f9` in FIP order.
+
+### TYFZA1 V1.0.3
+
+| Payload | Offset | Size |
+| --- | ---: | ---: |
+| BL2 (`tb_fw`) | `0x01a0` | `0x01f678` |
+| BL31 (`soc_fw`) | `0x1f818` | `0x01e4d8` |
+| BL33 (`nt_fw`) | `0x3dcf0` | `0x071ca6` |
+
+Certificate entries begin at `0xaf996`. The BL33 size limit recorded by
+the board definition is 466,086 bytes.
 
 ### TYFZA1 V1.0.4 and V1.0.5
 
