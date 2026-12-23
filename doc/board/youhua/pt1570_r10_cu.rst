@@ -33,6 +33,12 @@ active-high.
 
 The 5G / 2.4G lamps belong to the PCIe cards and stay dark in U-Boot.
 
+A second factory batch of the same hardware ships an older boot chain
+(TF-A v1.5, BL2 ``0x1f618`` / BL31 ``0x8018``, U-Boot ``0x7489f``) and is
+covered by the separate ``youhua-pt1570-r10-c-4ge`` release board.  It
+reuses the same defconfig and board files; only the stock FIP baseline
+differs.
+
 Release image
 -------------
 

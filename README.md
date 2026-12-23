@@ -11,12 +11,17 @@
 - Youhua PT1570-H10-CT 2.5G
 - Youhua PT1570-H10-CU 2.5G
 - Youhua PT1570-R10-CU 4GE
+- Youhua PT1570-R10-C 4GE
 
 Note: 
 
 TYFZA1 4GE and 2.5G use one U-Boot image. The V1.0.3, V1.0.4 and V1.0.5
 labels are used to pass the migration tools validation; the U-Boot payload
 is actually the same.
+
+The PT1570-R10-C 4GE is an older factory batch of the PT1570-R10-CU 4GE and
+uses the same U-Boot image. The two release boards only differ in the stock
+FIP baseline (BL2/BL31) the migration tools validate against.
 
 The 2.5G external PHY is currently unsupported due to the following reasons:
 1. Upstream U-Boot does not provide an RTL8221B driver.
@@ -69,6 +74,7 @@ Use these defconfig and device-tree combinations:
 | Youhua PT1570-H10-CT 2.5G | `youhua-pt1570-h10-ct-2p5g_defconfig` | `rtl9617c-youhua-pt1570-h10-ct-2p5g` |
 | Youhua PT1570-H10-CU 2.5G | `youhua-pt1570-h10-cu-2p5g_defconfig` | `rtl9617c-youhua-pt1570-h10-cu-2p5g` |
 | Youhua PT1570-R10-CU 4GE | `youhua-pt1570-r10-cu-4ge_defconfig` | `rtl9617c-youhua-pt1570-r10-cu-4ge` |
+| Youhua PT1570-R10-C 4GE | `youhua-pt1570-r10-cu-4ge_defconfig` | `rtl9617c-youhua-pt1570-r10-cu-4ge` |
 
 ## Build Release Images
 

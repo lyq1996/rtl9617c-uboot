@@ -18,6 +18,7 @@ The supported board names are:
 
     youhua-pt1500-h10-ct-2p5g
     youhua-pt1570-h10-ct-2p5g
+    youhua-pt1570-r10-c-4ge
     tianyi-tyfza1-v1.0.3
     tianyi-tyfza1-v1.0.4
     tianyi-tyfza1-v1.0.5
@@ -98,6 +99,19 @@ FIP slot.
 Offsets below are offsets inside each FIP, not offsets from the beginning of
 `mtd0`. The values come from the stock images and are preserved when the FIP
 is rebuilt.
+
+### PT1570-R10-C 4GE
+
+| Payload | Offset | Size |
+| --- | ---: | ---: |
+| BL2 (`tb_fw`) | `0x01a0` | `0x01f618` |
+| BL31 (`soc_fw`) | `0x1f7b8` | `0x008018` |
+| BL33 (`nt_fw`) | `0x277d0` | `0x07489f` |
+
+Certificate entries begin at `0x9c06f`. The BL33 size limit recorded by
+the board definition is 477,343 bytes. This factory batch shares the
+`youhua-pt1570-r10-cu-4ge_defconfig` U-Boot build with the R10-CU 4GE
+board; only the stock BL2/BL31 and FIP entry positions differ.
 
 ### PT1500-H10 2.5G
 
