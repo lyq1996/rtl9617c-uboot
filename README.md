@@ -11,7 +11,19 @@
 - Youhua PT1570-H10-CU 2.5G
 - Youhua PT1570-R10-CU 4GE
 
-Note: 
+Note:
+
+PRs adding release records or stock baselines that still use an old or buggy
+BL2/BL31 version are not accepted. Known problematic BL2/BL31 baselines include:
+
+- BL31 v1.5 (Built: May 12 2022, g15ac7ae75), e.g. Youhua PT1570-R10-C 4GE
+- BL31 v1.5 (Built: Feb 22 2023, g6ebaf080d), e.g. Tianyi TYFZA1 V1.0.3
+
+Devices running an old BL2/BL31 must first be upgraded by force-flashing a
+complete boot image that includes the current BL2/BL31.
+
+Warning: force-flashing can brick the device. Back up the device and verify the
+board/image match before flashing; proceed at your own risk.
 
 TYFZA1 4GE and 2.5G use one U-Boot image. The V1.0.5 and V1.0.4 is use for
 pass the migration tools validation, that said, the uboot payload are actually same.
