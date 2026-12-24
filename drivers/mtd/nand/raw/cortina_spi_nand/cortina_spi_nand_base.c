@@ -170,7 +170,7 @@ static struct spi_nand_flash spi_nand_table[] = {
     SPI_NAND_INFO("W25M02GVZEIG", 0xEF, 0xAB21, PAGE_2KB, OOB_64B,  PAGES_PER_BLK, 1024, 2, 1, SPI_NAND_NEED_DIE_SELECT),
     SPI_NAND_INFO("W25N01KVZEIR", 0xEF, 0xAE21, PAGE_2KB, OOB_64B,  PAGES_PER_BLK, 1024, 1, 4, SPI_NAND_NEED_QE_ENABLE),
     SPI_NAND_INFO("W25N02KVZEIE", 0xEF, 0xAA22, PAGE_2KB, OOB_128B, PAGES_PER_BLK, 2048, 1, 8, SPI_NAND_NEED_QE_ENABLE),
-    SPI_NAND_INFO("W25N04KVZEIE", 0xEF, 0xAA23, PAGE_2KB, OOB_128B, PAGES_PER_BLK, 4096, 1, 8, SPI_NAND_NEED_QE_ENABLE),
+    SPI_NAND_INFO("W25N04KVZEIR", 0xEF, 0xAA23, PAGE_2KB, OOB_128B, PAGES_PER_BLK, 4096, 1, 8, 0),
 
     /* Xin Cun */
     SPI_NAND_INFO("XCSP2AAPK-IT", 0x8C, 0xA1, PAGE_2KB, OOB_128B,  PAGES_PER_BLK, 2048, 1, 8, SPI_NAND_NEED_QE_ENABLE),
@@ -566,6 +566,17 @@ static int spi_nand_enable_quad_io(struct spi_nand_info *info)
 	if ((cfg & CFG_QE_MASK) == CFG_QE_ENABLE)
 		return 0;
 	cfg |= CFG_QE_ENABLE;
+	return spi_nand_set_cfg(info, &cfg);
+}
+
+static int spi_nand_enable_buf_mode(struct spi_nand_info *info)
+{
+	u8 cfg = 0;
+
+	spi_nand_get_cfg(info, &cfg);
+	if ((cfg & CFG_BUF_MASK) == CFG_BUF_ENABLE)
+		return 0;
+	cfg |= CFG_BUF_ENABLE;
 	return spi_nand_set_cfg(info, &cfg);
 }
 
@@ -3447,6 +3458,10 @@ ident_done:
     do {
         if (info->options&SPI_NAND_NEED_QE_ENABLE) {
             spi_nand_enable_quad_io(info);
+        }
+
+        if (info->mfr_id == SPI_NAND_MFR_WINBOND) {
+            spi_nand_enable_buf_mode(info);
         }
 
         spi_nand_lock_block(info, BL_ALL_UNLOCKED);

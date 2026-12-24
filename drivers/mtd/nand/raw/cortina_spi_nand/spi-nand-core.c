@@ -8,8 +8,12 @@
 #include <linux/kernel.h>
 #include <asm/arch/registers.h>
 #include <dm/ofnode.h>
+#include <errno.h>
+#include <malloc.h>
 #include <nand.h>
+#include <linux/mtd/partitions.h>
 #include <linux/mtd/rawnand.h>
+#include <linux/string.h>
 
 /* Boards may override the number of chips on the controller. */
 #ifndef CONFIG_SYS_MAX_NAND_CHIPS
@@ -293,6 +297,93 @@ void spi_nand_update_chip_setting(struct nand_chip *chip)
     chip->badblock_pattern = 0;
 }
 
+#define RTL9617C_STOCK_FLASH_SIZE	0x10000000ULL
+
+/*
+ * Register fixed-partitions from the device tree. Stock RTL9617C boards ship
+ * with a 256 MiB SPI-NAND whose ubi_device stops 7 MiB short of the end of
+ * the chip (0x340000 + 0xf5c0000 = 0x0f900000). When fitted with a larger
+ * flash such as the 512 MiB Winbond W25N04KVZEIR, expand ubi_device by the
+ * extra capacity while preserving the same tail reserve; 256 MiB and smaller
+ * flashes keep their exact DTS layout.
+ */
+static int rtl9617c_add_mtd_partitions_of(struct mtd_info *master)
+{
+	ofnode parts_node, child;
+	struct mtd_partition *parts;
+	int count = 0, i = 0, ret;
+
+	if (!ofnode_valid(master->flash_node))
+		return 0;
+
+	parts_node = ofnode_find_subnode(master->flash_node, "partitions");
+	if (!ofnode_valid(parts_node) || !ofnode_is_enabled(parts_node) ||
+	    !ofnode_device_is_compatible(parts_node, "fixed-partitions"))
+		return 0;
+
+	ofnode_for_each_subnode(child, parts_node) {
+		if (ofnode_is_enabled(child))
+			count++;
+	}
+	if (!count)
+		return 0;
+
+	parts = calloc(count, sizeof(*parts));
+	if (!parts)
+		return -ENOMEM;
+
+	ofnode_for_each_subnode(child, parts_node) {
+		fdt_addr_t offset;
+		fdt_size_t size;
+		u64 part_size;
+		const char *name;
+
+		if (!ofnode_is_enabled(child))
+			continue;
+
+		offset = ofnode_get_addr_size_index_notrans(child, 0, &size);
+		if (offset == FDT_ADDR_T_NONE)
+			continue;
+
+		name = ofnode_read_string(child, "label");
+		if (!name)
+			name = ofnode_read_string(child, "name");
+
+		part_size = (size == MTDPART_SIZ_FULL) ?
+			    master->size - offset : (u64)size;
+
+		if (name && !strcmp(name, "ubi_device") &&
+		    size != MTDPART_SIZ_FULL &&
+		    master->size > RTL9617C_STOCK_FLASH_SIZE &&
+		    (u64)offset + part_size <= RTL9617C_STOCK_FLASH_SIZE) {
+			u64 extra = master->size - RTL9617C_STOCK_FLASH_SIZE;
+
+			if (master->erasesize && !(extra % master->erasesize) &&
+			    (u64)offset + part_size + extra <= master->size) {
+				part_size += extra;
+				printf("MTD: %s expanded 0x%llx -> 0x%llx (%llu MiB flash)\n",
+				       name, (unsigned long long)size,
+				       (unsigned long long)part_size,
+				       (unsigned long long)(master->size >> 20));
+			}
+		}
+
+		parts[i].name = name;
+		parts[i].offset = offset;
+		parts[i].size = part_size;
+		if (ofnode_read_bool(child, "read-only"))
+			parts[i].mask_flags |= MTD_WRITEABLE;
+		if (ofnode_read_bool(child, "lock"))
+			parts[i].mask_flags |= MTD_POWERUP_LOCK;
+		parts[i].ecclayout = master->ecclayout;
+		i++;
+	}
+
+	ret = i ? add_mtd_partitions(master, parts, i) : 0;
+	free(parts);
+	return ret;
+}
+
 void board_nand_init(void)
 {
     memset(&spinand_chip, 0, sizeof(struct nand_chip));
@@ -348,7 +439,7 @@ void board_nand_init(void)
 	 */
 	mtd->flash_node = ofnode_by_compatible(ofnode_null(),
 					       "realtek,rtl9617c-spinand");
-	if (ofnode_valid(mtd->flash_node) && add_mtd_partitions_of(mtd))
+	if (ofnode_valid(mtd->flash_node) && rtl9617c_add_mtd_partitions_of(mtd))
 		printf("EE: cannot add the partitions of %s\n", mtd->name);
 
 	return;
